@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Welcome</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<style>
+:root {
+  --primary: #4f46e5;
+  --primary-light: #6c63ff;
+  --bg: #eef2ff;
+  --card-bg: #ffffff;
+  --text-primary: #333;
+  --text-secondary: #666;
+  --shadow: rgba(79, 70, 229, 0.2);
+  --border-radius: 16px;
+  --transition: 0.3s ease;
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: var(--font-family);
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+header {
+  background: var(--primary);
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  height: 56px;
+  font-weight: 700;
+  user-select: none;
+}
+
+/* Scrolling marquee for header title */
+header h2 {
+  white-space: nowrap;
+  display: inline-block;
+  position: absolute;
+  animation: scroll-left 12s linear infinite;
+  font-size: 1.4rem;
+  left: 100%;
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-200%);
+  }
+}
+
+header .btn-group {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  background: var(--primary-light);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background-color var(--transition);
+  box-shadow: 0 4px 8px var(--shadow);
+}
+button:hover {
+  background: #3b3bb0;
+  box-shadow: 0 6px 14px rgba(59, 59, 176, 0.4);
+}
+
+/* Container styling */
+.container {
+  max-width: 1080px;
+  margin: 2rem auto;
+  padding: 1.5rem 2rem;
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 30px var(--shadow);
+  display: none;
+  transition: opacity 0.4s ease;
+  min-height: 320px;
+}
+
+/* Show container */
+.container.show {
+  display: block;
+  opacity: 1;
+}
+
+/* LOGIN background */
+#login {
+  background: url('https://upload.wikimedia.org/wikipedia/commons/0/0c/Adu_Shankara_Institute_of_Engineering_and_Technology_Entrance_Gate.JPG') no-repeat center top;
+  background-size: cover;
+  padding-top: 350px;
+  border-radius: var(--border-radius);
+  box-shadow: inset 0 0 0 1000px rgba(238, 242, 255, 0.85);
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  padding: 1.5rem 1.8rem;
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 18px var(--shadow);
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  color: var(--text-primary);
+  user-select: none;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(79, 70, 229, 0.3);
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.8rem;
+}
+
+/* Icons */
+.icon {
+  font-size: 3.2rem;
+  margin-bottom: 0.6rem;
+  user-select: none;
+  transition: color var(--transition);
+}
+.card:hover .icon {
+  color: var(--primary-light);
+}
+
+/* Inputs and textarea */
+input,
+textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  margin: 0.5rem 0 1.2rem 0;
+  border-radius: 10px;
+  border: 1.8px solid #d0d7ff;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: border-color var(--transition);
+}
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 8px var(--primary-light);
+}
+
+/* Back margin */
+.back {
+  margin-bottom: 1.2rem;
+}
+
+/* WhatsApp link */
+a.whatsapp {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+a.whatsapp:hover {
+  color: var(--primary-light);
+  text-decoration: underline;
+}
+
+/* QR Code styling */
+img.qr {
+  width: 110px;
+  margin: 0.7rem 0 1rem 0;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px var(--shadow);
+}
+
+/* CHATBOT */
+#bot {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  user-select: none;
+  z-index: 11000;
+}
+#botBox {
+  display: none;
+  width: 320px;
+  height: 420px;
+  background: var(--card-bg);
+  border-radius: 20px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#botBox header {
+  background: var(--primary);
+  color: white;
+  padding: 0.6rem;
+  font-weight: 700;
+  text-align: center;
+  user-select: none;
+}
+#msgs {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  overflow-y: auto;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--text-secondary);
+}
+#msgs p {
+  margin-bottom: 0.6rem;
+}
+#botInput {
+  border: none;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border-top: 1px solid #ddd;
+  user-select: text;
+}
+
+/* FIREWORKS */
+#fireworks {
+  pointer-events: none;
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  display: none;
+  background: transparent;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  opacity: 1;
+  will-change: transform, opacity;
+  box-shadow: 0 0 10px #fff, 0 0 20px #fff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h2>Welcome</h2>
+ <div class="btn-group">
+  <button onclick="goBack()">⬅ Back</button>
+  <button onclick="showPage('login')">🏠 Home</button>
+ </div>
+</header>
+
+<!-- LOGIN -->
+<div id="login" class="container show">
+ <div class="card" style="max-width:320px;margin:auto;text-align:center;box-shadow: 0 15px 40px rgba(79,70,229,0.3);">
+  <h2 style="margin-bottom:1rem;color: var(--primary); font-weight: 800;">Welcome ASIETians</h2>
+  <input type="text" id="username" placeholder="Enter Username" autocomplete="off" />
+  <input type="password" id="password" placeholder="Enter Password" autocomplete="off" />
+  <button onclick="loginStudent()" style="margin-top: 8px;">Participant</button>
+  <br /><br />
+  <button onclick="loginCoordinator()">Coordinator</button>
+ </div>
+</div>
+
+<!-- STUDENT DASHBOARD -->
+<div id="studentDash" class="container">
+ <h2 style="color: var(--primary); font-weight: 700; margin-bottom: 1.2rem;">Student Dashboard</h2>
+ <div class="grid">
+  <div class="card" onclick="showPage('categories')"><div class="icon">🔍</div>Explore Events</div>
+  <div class="card" onclick="showPreviousEvents()"><div class="icon">🕘</div>Previous Events</div>
+  <div class="card" onclick="showTickets()"><div class="icon">🎫</div>View Tickets</div>
+  <div class="card" onclick="loginCoordinator()"><div class="icon">🧑‍🏫</div>Coordinate Event</div>
+ </div>
+</div>
+
+<!-- CATEGORIES -->
+<div id="categories" class="container">
+ <h2 style="color: var(--primary); font-weight: 700; margin-bottom: 1.2rem;">Categories</h2>
+ <div class="grid">
+  <div class="card" onclick="openCategory('hackathon')">💻 Hackathon</div>
+  <div class="card" onclick="openCategory('workshop')">🛠 Workshop</div>
+  <div class="card" onclick="openCategory('quiz')">❓ Quiz</div>
+  <div class="card" onclick="openCategory('seminar')">🎤 Seminar</div>
+ </div>
+</div>
+
+<!-- EVENT LIST -->
+<div id="eventList" class="container">
+ <h2 id="eventTitle" style="color: var(--primary); font-weight: 700; margin-bottom: 1.2rem;"></h2>
+ <div id="events" class="grid"></div>
+</div>
+
+<!-- EVENT DETAILS -->
+<div id="eventDetails" class="container"></div>
+
+<!-- PREVIOUS -->
+<div id="previousEvents" class="container"></div>
+
+<!-- TICKETS -->
+<div id="tickets" class="container"></div>
+
+<!-- COORDINATOR -->
+<div id="coordinatorDash" class="container">
+ <h2 style="color: var(--primary); font-weight: 700; margin-bottom: 1.2rem;">Coordinator Dashboard</h2>
+ <div class="grid">
+  <div class="card" onclick="showParticipants()">👥 View Participants</div>
+  <div class="card" onclick="showWinner()">🏆 Publish Winners</div>
+  <div class="card" onclick="alert('Certificates Sent')">🎓 Generate Certificates</div>
+  <div class="card" onclick="alert('Feedback Sent')">📝 Send Feedback</div>
+  <div class="card" onclick="showVolunteers()">📣 Call Volunteers</div>
+  <div class="card" onclick="showPoster()">📢 Release Poster</div>
+ </div>
+</div>
+
+<!-- CHATBOT -->
+<div id="bot">
+ <button onclick="toggleBot()" aria-label="Toggle chatbot">🤖</button>
+ <div id="botBox" role="region" aria-live="polite" aria-label="Chatbot window">
+  <header>AI Friend</header>
+  <div id="msgs"><p><b>AI:</b> Ask me where to find any option!</p></div>
+  <input id="botInput" placeholder="Type..." onkeydown="botChat(event)" autocomplete="off" />
+ </div>
+</div>
+
+<!-- FIREWORKS CONTAINER -->
+<div id="fireworks"></div>
+
+<script>
+let historyStack = [];
+let tickets = [];
+let currentUser = ""; // store logged-in username
+
+const events = [
+  {
+    id: 1,
+    title: "AI Hackathon",
+    cat: "hackathon",
+    desc: "24hr coding",
+    coord: "Rahul:9876543210",
+    paid: true,
+    qr: "https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Pay+for+AI+Hackathon",
+    whatsapp: "https://chat.whatsapp.com/AIHackathon",
+  },
+  {
+    id: 2,
+    title: "Web Workshop",
+    cat: "workshop",
+    desc: "HTML CSS JS",
+    coord: "Sneha:9123456780",
+    paid: false,
+    whatsapp: "https://chat.whatsapp.com/WebWorkshop",
+  },
+  {
+    id: 3,
+    title: "Data Science Quiz",
+    cat: "quiz",
+    desc: "Test your knowledge",
+    coord: "Anita:9988776655",
+    paid: true,
+    qr: "https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Pay+for+DS+Quiz",
+    whatsapp: "https://chat.whatsapp.com/DSQuiz",
+  },
+  {
+    id: 4,
+    title: "Tech Seminar",
+    cat: "seminar",
+    desc: "Latest tech trends",
+    coord: "Vikram:9001122334",
+    paid: false,
+    whatsapp: "https://chat.whatsapp.com/TechSeminar",
+  },
+  {
+    id: 5,
+    title: "ML Hackathon",
+    cat: "hackathon",
+    desc: "Machine Learning challenge",
+    coord: "Nisha:9871234560",
+    paid: true,
+    qr: "https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Pay+for+ML+Hackathon",
+    whatsapp: "https://chat.whatsapp.com/MLHackathon",
+  },
+];
+
+/* NAVIGATION */
+function showPage(id) {
+  document.querySelectorAll(".container").forEach((c) => {
+    c.classList.remove("show");
+  });
+  const el = document.getElementById(id);
+  if (el) el.classList.add("show");
+  historyStack.push(id);
+}
+
+function goBack() {
+  historyStack.pop();
+  const last = historyStack.pop() || "login";
+  showPage(last);
+}
+
+/* FIREWORKS ANIMATION */
+function showFireworks(duration = 1000) {
+  const fw = document.getElementById("fireworks");
+  fw.style.display = "block";
+
+  const colors = ["#ff1461", "#18ff92", "#5a87ff", "#fbf38c", "#ff5c00"];
+  const particles = [];
+  const particleCount = 35;
+  let animationFrameId;
+
+  // Create particles
+  for (let i = 0; i < particleCount; i++) {
+    const particle = document.createElement("div");
+    particle.classList.add("particle");
+    particle.style.backgroundColor =
+      colors[Math.floor(Math.random() * colors.length)];
+    particle.style.left = "50%";
+    particle.style.top = "50%";
+    fw.appendChild(particle);
+    particles.push({
+      el: particle,
+      angle: Math.random() * 2 * Math.PI,
+      speed: 3 + Math.random() * 3,
+      x: fw.clientWidth / 2,
+      y: fw.clientHeight / 2,
+      life: 0,
+      maxLife: 20 + Math.random() * 20,
+    });
+  }
+
+  function animate() {
+    particles.forEach((p) => {
+      p.x += Math.cos(p.angle) * p.speed;
+      p.y += Math.sin(p.angle) * p.speed;
+      p.life++;
+      const progress = p.life / p.maxLife;
+      p.el.style.transform = `translate(${p.x - fw.clientWidth / 2}px, ${
+        p.y - fw.clientHeight / 2
+      }px) scale(${1 - progress})`;
+      p.el.style.opacity = 1 - progress;
+      if (p.life >= p.maxLife) {
+        p.x = fw.clientWidth / 2;
+        p.y = fw.clientHeight / 2;
+        p.life = 0;
+        p.angle = Math.random() * 2 * Math.PI;
+        p.speed = 3 + Math.random() * 3;
+      }
+    });
+    animationFrameId = requestAnimationFrame(animate);
+  }
+  animate();
+
+  setTimeout(() => {
+    cancelAnimationFrame(animationFrameId);
+    fw.style.display = "none";
+    fw.innerHTML = "";
+  }, duration);
+}
+
+/* LOGIN */
+function loginStudent() {
+  const name = document.getElementById("username").value.trim();
+  if (!name) {
+    alert("Please enter a username");
+    return;
+  }
+  currentUser = name;
+  showFireworks(1000);
+  setTimeout(() => {
+    showPage("studentDash");
+    document.getElementById("studentDash").querySelector("h2").innerText =
+      "Hi " + currentUser;
+  }, 1000);
+}
+
+function loginCoordinator() {
+  const name = document.getElementById("username").value.trim();
+  if (!name) {
+    alert("Please enter a username");
+    return;
+  }
+  currentUser = name;
+  showFireworks(1000);
+  setTimeout(() => {
+    showPage("coordinatorDash");
+    document.getElementById("coordinatorDash").querySelector("h2").innerText =
+      "Hi " + currentUser;
+  }, 1000);
+}
+
+/* CATEGORY & EVENT LIST */
+function openCategory(cat) {
+  showPage("eventList");
+  document.getElementById("eventTitle").innerText = cat.toUpperCase() + " EVENTS";
+  const list = document.getElementById("events");
+  list.innerHTML = "";
+  events
+    .filter((e) => e.cat === cat)
+    .forEach((e) => {
+      list.innerHTML += `
+    <div class="card" onclick="openEvent(${e.id})">
+     <h3>${e.title}</h3>
+     <p style="color: var(--primary-light); font-weight: 600;">Coordinator: ${e.coord}</p>
+    </div>`;
+    });
+}
+
+/* EVENT DETAILS */
+function openEvent(id) {
+  const e = events.find((x) => x.id === id);
+  showPage("eventDetails");
+  document.getElementById("eventDetails").innerHTML = `
+  <h2 style="color: var(--primary); font-weight: 700;">${e.title}</h2>
+  <p style="margin-bottom: 1rem; color: var(--text-secondary);">${e.desc}</p>
+  <p><b>Coordinator:</b> ${e.coord}</p>
+  ${
+    e.paid
+      ? `<img class="qr" src="${e.qr}" alt="Pay QR"><p style="margin-top:0;">Scan QR to Pay</p>`
+      : ""
+  }
+  <button onclick="register('${e.title}')">Register</button>
+  <a class="whatsapp" href="${e.whatsapp}" target="_blank" rel="noopener noreferrer">Join WhatsApp Group</a>
+ `;
+}
+
+/* REGISTER & TICKETS */
+function register(name) {
+  const id = "TKT" + Math.floor(Math.random() * 10000);
+  tickets.push({ name, id });
+  alert("Registered! Ticket ID: " + id);
+  showFireworks(1000);
+}
+
+/* SHOW TICKETS */
+function showTickets() {
+  showPage("tickets");
+  document.getElementById("tickets").innerHTML =
+    "<h2 style='color: var(--primary); font-weight: 700; margin-bottom: 1.2rem;'>Your Tickets</h2>" +
+    tickets
+      .map(
+        (t) =>
+          `<div class="card" style="text-align:center; font-weight: 600; color: var(--primary-light);">${t.name}<br><small>ID: ${t.id}</small></div>`
+      )
+      .join("");
+}
+
+/* PREVIOUS EVENTS */
+function showPreviousEvents() {
+  showPage("previousEvents");
+  document.getElementById("previousEvents").innerHTML =
+    "<h2 style='color: var(--primary); font-weight: 700; margin-bottom: 1.2rem;'>Previous Events</h2>" +
+    events
+      .map(
+        (e) =>
+          `<div class='card' style="color: var(--text-secondary); font-weight: 500;">${e.title}<br><b>Coordinator:</b> ${e.coord}<br><button style="margin-top:0.5rem; border-radius: 10px; border:none; padding: 0.5rem 1rem; background: var(--primary-light); color: white; cursor:pointer;">Download Certificate</button></div>`
+      )
+      .join("");
+}
+
+/* COORDINATOR DASHBOARD */
+function showParticipants() {
+  showPage("eventDetails");
+  document.getElementById("eventDetails").innerHTML = `
+ <h2 style="color: var(--primary); font-weight: 700;">Participants</h2>
+ <div class="card" style="font-weight:600;">Rahul | CSE | 9876543210 | rahul@mail.com</div>
+ <div class="card" style="font-weight:600;">Sneha | ECE | 9123456780 | sneha@mail.com</div>`;
+}
+
+function showWinner() {
+  showPage("eventDetails");
+  document.getElementById("eventDetails").innerHTML = `
+ <h2 style="color: var(--primary); font-weight: 700;">Publish Winner</h2>
+ <input placeholder="Event Name" />
+ <input type="file" />
+ <button style="background: var(--primary-light); color: white; border-radius: 10px; border:none; padding: 0.6rem 1.2rem; cursor:pointer; margin-top: 0.8rem;">Publish</button>`;
+}
+
+function showVolunteers() {
+  showPage("eventDetails");
+  document.getElementById("eventDetails").innerHTML = `
+ <h2 style="color: var(--primary); font-weight: 700;">Call Volunteers</h2>
+ <textarea placeholder="Details" rows="5"></textarea>
+ <button style="background: var(--primary-light); color: white; border-radius: 10px; border:none; padding: 0.6rem 1.2rem; cursor:pointer; margin-top: 0.8rem;">Send</button>`;
+}
+
+function showPoster() {
+  showPage("eventDetails");
+  document.getElementById("eventDetails").innerHTML = `
+ <h2 style="color: var(--primary); font-weight: 700;">Release Event Poster</h2>
+ <input placeholder="Date" />
+ <input placeholder="Venue" />
+ <input placeholder="Fee" />
+ <input placeholder="Coordinator Name & Contact" />
+ <button style="background: var(--primary-light); color: white; border-radius: 10px; border:none; padding: 0.6rem 1.2rem; cursor:pointer; margin-top: 0.8rem;">Release</button>`;
+}
+
+/* CHATBOT */
+function toggleBot() {
+  const b = document.getElementById("botBox");
+  b.style.display = b.style.display === "flex" ? "none" : "flex";
+}
+
+function botChat(e) {
+  if (e.key === "Enter") {
+    let v = e.target.value.toLowerCase().trim();
+    if (!v) return;
+    document.getElementById("msgs").innerHTML += `<p><b>You:</b> ${v}</p>`;
+    let reply = "Please navigate using dashboard options.";
+
+    if (v.includes("explore") || v.includes("events"))
+      reply = "Go to 'Explore Events' in Student Dashboard.";
+    else if (v.includes("previous"))
+      reply = "Click 'Previous Events' to see participated events.";
+    else if (v.includes("tickets"))
+      reply = "Click 'View Tickets' to see your ticket IDs.";
+    else if (v.includes("coordinate"))
+      reply = "Click 'Coordinate Event' to access Coordinator Dashboard.";
+    else if (v.includes("coordinator"))
+      reply =
+        "Coordinator options are in Coordinator Dashboard: View Participants, Publish Winners, Feedback, etc.";
+    else if (v.includes("whatsapp"))
+      reply = "Join event WhatsApp groups under each event details page.";
+    else if (v.includes("payment") || v.includes("fees"))
+      reply = "If event is paid, scan the QR code under event details to pay.";
+
+    document.getElementById("msgs").innerHTML += `<p><b>AI:</b> ${reply}</p>`;
+    e.target.value = "";
+    document.getElementById("msgs").scrollTop = document.getElementById("msgs").scrollHeight;
+  }
+}
+
+/* START PAGE */
+showPage("login");
+</script>
+
+</body>
+</html>
